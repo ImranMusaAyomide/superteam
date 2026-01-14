@@ -1,0 +1,126 @@
+.perks-section {
+  background-color: #050505;
+  /* Dot grid background effect */
+  background-image: radial-gradient(#222 1px, transparent 1px);
+  background-size: 30px 30px; 
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.center-btn-wrapper {
+  margin-bottom: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.view-all-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid #333;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.view-all-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.view-all-btn .icon {
+  font-size: 1rem;
+}
+
+.perks-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.perks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 50px;
+}
+
+.perk-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #222;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+}
+
+.perk-card p {
+  color: #ccc;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.white-action-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  width: fit-content;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.white-action-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+.global-network-text {
+  font-size: 1.1rem;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .perks-section {
+    padding: 60px 15px;
+  }
+  
+  .perks-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .perks-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+  }
+  
+  .perk-card {
+    padding: 25px;
+    min-height: 180px;
+  }
+  
+  .perk-card p {
+    font-size: 1rem;
+  }
+  
+  .global-network-text {
+    font-size: 1rem;
+  }
+}

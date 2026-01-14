@@ -1,0 +1,118 @@
+.member-section {
+  background-color: #000;
+  color: #fff;
+  padding: 100px 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.member-header {
+  text-align: center;
+  margin-bottom: 60px;
+  padding: 0 20px;
+}
+
+.member-header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* --- Marquee Logic --- */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  /* Adds a soft fade effect on the left and right edges */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content; /* Critical: allows content to set width */
+  animation: scrollMarquee 40s linear infinite;
+}
+
+/* Pause animation on hover so users can read the names */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Moves exactly by half the width (the first set of cards) */
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Card Styles --- */
+.member-card {
+  flex: 0 0 280px; /* Fixed width for each card */
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.member-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.member-image {
+  width: 100%;
+  height: 350px;
+}
+
+.member-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Subtle grayscale until hover for a premium look */
+  filter: grayscale(30%);
+  transition: filter 0.3s ease;
+}
+
+.member-card:hover .member-image img {
+  filter: grayscale(0%);
+}
+
+.member-info {
+  padding: 20px;
+  background: linear-gradient(to top, #000, transparent);
+}
+
+.member-info h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.member-info p {
+  font-size: 0.9rem;
+  color: #888;
+  margin: 4px 0 0;
+}
+
+/* --- Mobile View --- */
+@media (max-width: 768px) {
+  .member-header h1 {
+    font-size: 1.8rem;
+  }
+  .member-card {
+    flex: 0 0 220px;
+  }
+  .member-image {
+    height: 280px;
+  }
+}
