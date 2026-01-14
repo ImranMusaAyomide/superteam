@@ -1,0 +1,100 @@
+.deliver-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 100px 0;
+  background-color: #000;
+}
+
+/* Background Styling */
+.deliver-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.deliver-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7; /* Dim the background to make video pop */
+}
+
+.deliver-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Dark gradient to blend with the rest of your page */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 50%, rgba(0,0,0,0.9) 100%);
+  z-index: 2;
+}
+
+/* Content Layout */
+.deliver-container {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 1000px;
+  text-align: center;
+  color: white;
+}
+
+.deliver-header h2 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.deliver-header p {
+  font-size: 1.2rem;
+  color: #ccc;
+  margin-bottom: 50px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Video Player Styling */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 4px solid rgba(255, 255, 255, 0.05);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .deliver-header h2 {
+    font-size: 2.5rem;
+  }
+  
+  .deliver-header p {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+  
+  .video-wrapper {
+    border-radius: 12px;
+  }
+}
